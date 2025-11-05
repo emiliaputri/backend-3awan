@@ -77,3 +77,20 @@ def delete_detail_order(id_detail_order):
     db.commit()
 
     return jsonify({"message": f"Data detail order dengan id {id_detail_order} berhasil dihapus"}), 200
+def get_detail_order_by_menu_id(id_menu):
+    db: Session = next(get_db())
+
+    # inner join Menu <-> Kategori on id_kategori
+    q = db.query(Menu, Kategori).join(Kategori, Menu.id_kategori == Kategori.id_kategori).filter(Menu.id_kategori == id_kategori)
+    results = q.all()
+
+    # results is list of tuples (Menu, Kategori)
+    return jsonify([{
+        "id_menu": m.id_menu,
+        "nama_makanan": m.nama_makanan,
+        "id_kategori": m.id_kategori,
+        "kategori": k.kategori,
+        "harga": m.harga,
+        "deskripsi": m.deskripsi,
+        "image_url": m.image_url
+    } for (m, k) in results])

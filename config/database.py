@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL",
-    "postgresql://postgres:PAwDhTSnOlimTJdRZAnFAjNiMMmaatpX@tramway.proxy.rlwy.net:32044/railway",
+    "postgresql://postgres:aZuoXWReNdzsZXBylAbrEinmOvwiylcj@switchyard.proxy.rlwy.net:55099/railway",
 )
 
 connect_args = {}
