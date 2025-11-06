@@ -12,6 +12,7 @@ def get_all_detail_order():
         "id_order": k.id_order,
         "id_menus": k.id_menus,
         "jumlah_order": k.jumlah_order,
+        "subtotal": k.subtotal,
     } for k in data])
 
 def add_detail_order():  
@@ -22,6 +23,7 @@ def add_detail_order():
         id_order=body["id_order"],
         id_menus=body["id_menus"],
         jumlah_order=body["jumlah_order"],
+        subtotal=body["subtotal"],
     )
     db.add(new_data)
     db.commit()
@@ -34,6 +36,7 @@ def add_detail_order():
             "id_order": new_data.id_order,
             "id_menus": new_data.id_menus,
             "jumlah_order": new_data.jumlah_order,
+            "subtotal": new_data.subtotal,
         }
     }), 201
 
@@ -49,6 +52,7 @@ def update_detail_order(id_detail_order):
     detail_order.id_order = body.get("id_order", detail_order.id_order)
     detail_order.id_menus = body.get("id_menus", detail_order.id_menus)
     detail_order.jumlah_order = body.get("jumlah_order", detail_order.jumlah_order)
+    detail_order.subtotal = body.get("subtotal", detail_order.subtotal)
 
     db.commit()
     db.refresh(detail_order)
@@ -60,6 +64,7 @@ def update_detail_order(id_detail_order):
             "id_order": detail_order.id_order,
             "id_menus": detail_order.id_menus,
             "jumlah_order": detail_order.jumlah_order,
+            "subtotal": detail_order.subtotal,
         }
     }), 200
 

@@ -1,6 +1,7 @@
 from flask import Flask
 import logging
 import os  # untuk ambil PORT dari Railway
+from flask_cors import CORS # Import CORS
 
 from config.database import engine, Base
 import models.menu_models  # register model(s)
@@ -8,9 +9,10 @@ from routes.web import web
 
 app = Flask(__name__)
 
+
 # Daftarkan blueprint routes
 app.register_blueprint(web)
-
+CORS(app)
 
 def create_tables_safely():
     """Try to create DB tables but handle connection errors gracefully.

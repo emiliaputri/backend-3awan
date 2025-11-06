@@ -8,4 +8,5 @@ class DetailOrder(Base):
     id_order = Column(Integer, nullable=False)
     id_menus = Column(Integer, nullable=False)
     jumlah_order = Column(Integer, nullable=False)
+    subtotal = Column(Integer, nullable=False)
    
